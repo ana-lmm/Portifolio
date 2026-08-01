@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ana Luísa Maso Mafra — Engenharia de Software</title>
+
+  <!-- fontes que uso no site -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+
+    /* cores */
+    :root {
+      --bg: #0a0a1f;
+      --bg-card: #131233;
+      --roxo: #6600c0;
+      --rosa: #fe0099;
+      --azul: #6ba1ff;
+      --texto: #eeeaff;
+      --texto-cinza: #9a92c4;
+      --texto-fraco: #5c5590;
+      --linha: rgba(170, 150, 220, 0.15);
+    }
+
+    /* reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--texto);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* classe para parecer código */
+    .fonte-codigo {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* fundo   */
+    .fundo-brilho {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: -1;
+      background-image:
+        radial-gradient(circle at 15% 0%, rgba(139, 125, 255, 0.10), transparent 60%),
+        radial-gradient(circle at 90% 20%, rgba(255, 111, 165, 0.08), transparent 60%);
+    }
+
+    /* menu */
+
+    .menu {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      background-color: rgba(10, 10, 31, 0.9);
+      border-bottom: 1px solid var(--linha);
+    }
+
+    .menu-links {
+      display: flex;
+      overflow-x: auto;
+    }
+
+    .menu-links a {
+      display: block;
+      padding: 16px 18px;
+      font-size: 13px;
+      color: var(--texto-cinza);
+      border-right: 1px solid var(--linha);
+      white-space: nowrap;
+    }
+
+    .menu-links a:hover {
+      color: var(--texto);
+    }
+
+    .menu-links a.ativo {
+      color: var(--rosa);
+      border-bottom: 2px solid var(--rosa);
+    }
+
+    .menu-links a span {
+      color: var(--texto-fraco);
+    }
+
+    .menu-botao {
+      margin-left: auto;
+      padding: 0 20px;
+    }
+
+    .menu-botao a {
+      background-color: var(--rosa);
+      color: var(--bg);
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* esconde o botão do menu em tela pequena, não cabe direito */
+    @media (max-width: 700px) {
+      .menu-botao {
+        display: none;
+      }
+    }
+
+    /* Primeira tela - hero*/
+
+    .hero {
+      min-height: 100vh;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 130px 30px 80px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .hero-tag {
+      font-size: 13px;
+      color: var(--rosa);
+      margin-bottom: 24px;
+    }
+
+    /* linha com a foto do lado do título */
+    .hero-topo {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      margin-bottom: 26px;
+    }
+
+    .foto-perfil {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 2px solid var(--linha);
+    }
+
+    .titulo-grande {
+        font-size: clamp(32px, 5vw, 52px);
+        font-weight: 700;
+        line-height: 1.2;
+        color: var(--texto);
+        margin-bottom: 0;
+    }
+
+    .titulo-grande .cinza {
+        color: var(--texto-cinza);
+    }
+
+    /* em celular, a foto fica em cima do título */
+    @media (max-width: 560px) {
+      .hero-topo {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+    }
+
+    /* a caixinha que parece um editor de código */
+    .caixa-codigo {
+      background-color: var(--bg-card);
+      border: 1px solid var(--linha);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .caixa-codigo-topo {
+      padding: 12px 16px;
+      font-size: 12px;
+      color: var(--texto-fraco);
+      border-bottom: 1px solid var(--linha);
+    }
+
+    .caixa-codigo-corpo {
+      padding: 24px 26px;
+      font-size: 15px;
+      line-height: 2;
+    }
+
+    /* cores para parecer código */
+    .cor-chave { color: var(--rosa); }
+    .cor-nome { color: var(--azul); }
+    .cor-texto { color: #a8f0d8; }
+    .cor-propriedade { color: var(--roxo); }
+    .cor-comentario { color: var(--texto-fraco); }
+
+    .cursor-piscando {
+      display: inline-block;
+      width: 8px;
+      height: 16px;
+      background-color: var(--rosa);
+      animation: piscar 1s step-end infinite;
+    }
+
+    @keyframes piscar {
+      50% { opacity: 0; }
+    }
+
+    .hero-texto {
+      max-width: 550px;
+      margin-top: 30px;
+      color: var(--texto-cinza);
+      font-size: 16px;
+    }
+
+    .hero-botoes {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-top: 30px;
+    }
+
+    /* botões redondos só com a logo dentro */
+    .botao-icone {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background-color: var(--bg-card);
+      border: 1px solid var(--linha);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .botao-icone:hover {
+      border-color: var(--roxo);
+      transform: translateY(-2px);
+    }
+
+    .botao-icone img {
+      width: 20px;
+      height: 20px;
+      object-fit: contain;
+    }
+
+    /* Estilo geral - seções */
+
+    .secao {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 90px 30px;
+      border-top: 1px solid var(--linha);
+    }
+
+    .secao-titulo-arquivo {
+      font-size: 13px;
+      color: var(--texto-fraco);
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .secao-titulo {
+      font-size: 32px;
+      font-weight: 600;
+      margin-bottom: 50px;
+    }
+
+    /* Skills */
+
+    .skills-caixa {
+      background-color: var(--bg-card);
+      border: 1px solid var(--linha);
+      border-radius: 10px;
+      padding: 30px;
+      font-size: 14px;
+    }
+
+    .skills-linha {
+      margin-bottom: 18px;
+    }
+
+    .skills-linha:last-child {
+      margin-bottom: 0;
+    }
+
+    .skills-chave {
+      color: var(--rosa);
+    }
+
+    .skills-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .skill-tag {
+      background-color: rgba(76, 141, 255, 0.1);
+      border: 1px solid rgba(76, 141, 255, 0.3);
+      color: var(--azul);
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+
+    /* Sobre mim*/
+
+    .sobre-container {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 50px;
+    }
+
+    .sobre-container p {
+      color: var(--texto-cinza);
+      font-size: 17px;
+      margin-bottom: 16px;
+    }
+
+    .sobre-container strong {
+      color: var(--texto);
+    }
+
+    .cartao-info {
+      background-color: var(--bg-card);
+      border: 1px solid var(--linha);
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 12px;
+    }
+
+    .cartao-info .rotulo {
+      font-size: 12px;
+      color: var(--rosa);
+      margin-bottom: 6px;
+    }
+
+    /* em celular, a coluna dupla vira uma só */
+    @media (max-width: 800px) {
+      .sobre-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Projetos */
+
+    .projetos-grade {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .projetos-grade {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .cartao-projeto {
+      background-color: var(--bg-card);
+      border: 1px solid var(--linha);
+      border-radius: 10px;
+      padding: 24px;
+    }
+
+    .cartao-projeto:hover {
+      border-color: var(--roxo);
+    }
+
+    .projeto-caminho {
+      font-size: 12px;
+      color: var(--texto-fraco);
+      margin-bottom: 14px;
+    }
+
+    .cartao-projeto h3 {
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    .cartao-projeto p {
+      color: var(--texto-cinza);
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+
+    .projeto-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .projeto-tags span {
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 5px;
+    }
+
+    /* cada projeto com uma cor diferente, pra misturar */
+    .projeto-azul .projeto-tags span {
+      background-color: rgba(76, 141, 255, 0.1);
+      border: 1px solid rgba(76, 141, 255, 0.3);
+      color: var(--azul);
+    }
+
+    .projeto-roxo .projeto-tags span {
+      background-color: rgba(139, 125, 255, 0.1);
+      border: 1px solid rgba(139, 125, 255, 0.3);
+      color: var(--roxo);
+    }
+
+    .projeto-rosa .projeto-tags span {
+      background-color: rgba(255, 111, 165, 0.1);
+      border: 1px solid rgba(255, 111, 165, 0.3);
+      color: var(--rosa);
+    }
+
+    /* Educação */
+
+    .educacao-caixa {
+      background-color: var(--bg-card);
+      border: 1px solid var(--linha);
+      border-radius: 10px;
+      padding: 28px 30px;
+      font-size: 14px;
+      line-height: 2;
+    }
+
+    .educacao-chave {
+      color: var(--rosa);
+    }
+
+    .educacao-item {
+      margin-left: 24px;
+    }
+
+    .idiomas {
+      display: flex;
+      gap: 40px;
+      margin-top: 30px;
+      flex-wrap: wrap;
+    }
+
+    .idioma-nome {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .idioma-barra {
+      width: 160px;
+      height: 6px;
+      background-color: var(--bg-card);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .idioma-barra div {
+      height: 100%;
+      background: linear-gradient(90deg, var(--azul), var(--roxo), var(--rosa));
+    }
+
+    /* Contato*/
+
+    .contato-caixa {
+      background-color: var(--bg-card);
+      border: 1px solid var(--linha);
+      border-radius: 10px;
+      padding: 26px 30px;
+      max-width: 600px;
+      font-size: 14px;
+      line-height: 2;
+    }
+
+    .contato-prompt {
+      color: var(--rosa);
+    }
+
+    .contato-info {
+      color: var(--texto-cinza);
+      margin: 10px 0 20px 0;
+    }
+
+    .contato-info a {
+      color: var(--azul);
+    }
+
+    .contato-info a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 30px;
+      color: var(--texto-fraco);
+      font-size: 12px;
+      border-top: 1px solid var(--linha);
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- fundo fica atrás de tudo -->
+  <div class="fundo-brilho"></div>
+
+  <!-- menu fixo no topo, com "nome de arquivo" em cada aba -->
+  <nav class="menu">
+    <div class="menu-links">
+      <a href="#hero" class="ativo">sobre<span>.md</span></a>
+      <a href="#skills">skills<span>.json</span></a>
+      <a href="#projetos">projetos<span>/</span></a>
+      <a href="#educacao">educacao<span>.yml</span></a>
+      <a href="#contato">contato<span>.sh</span></a>
+    </div>
+    <div class="menu-botao">
+      <a href="mailto:analuisammafra@gmail.com">entrar_em_contato( )</a>
+    </div>
+  </nav>
+
+  <!-- Primeira tela -->
+  <section class="hero" id="hero">
+
+    <p class="hero-tag fonte-codigo">Bem vindo(a)!</p>
+
+    <div class="hero-topo">
+     <img src="img/ana.jpg" class="foto-perfil">
+      <h1 class="titulo-grande">
+          Sou Ana Luísa.
+          <span class="cinza">Estudante de Engenharia de Software</span>
+      </h1>
+    </div>
+
+    <div class="caixa-codigo fonte-codigo">
+      <div class="caixa-codigo-topo">ana_luisa.js</div>
+      <div class="caixa-codigo-corpo">
+        <div><span class="cor-chave">const</span> <span class="cor-nome">ana</span> = {</div>
+        <div>&nbsp;&nbsp;<span class="cor-propriedade">nome</span>: <span class="cor-texto">"Ana Luísa Maso Mafra"</span>,</div>
+        <div>&nbsp;&nbsp;<span class="cor-propriedade">curso</span>: <span class="cor-texto">"Engenharia de Software"</span>,</div>
+        <div>&nbsp;&nbsp;<span class="cor-propriedade">semestre</span>: 4,</div>
+        <div>&nbsp;&nbsp;<span class="cor-propriedade">areas</span>: [<span class="cor-texto">"Frontend"</span>, <span class="cor-texto">"Backend"</span>, <span class="cor-texto">"Mobile"</span>],</div>
+        <div>&nbsp;&nbsp;<span class="cor-propriedade">idiomas</span>:[<span class="cor-texto">"Português - Fluente"</span>, <span class="cor-texto">"Inglês - Avançado"</span>],</div>
+        <div>};</div>
+        <div><span class="cor-comentario">// sempre disposta a aprender!</span></div>
+        <div><span class="cor-nome">ana</span>.sobreMim()<span class="cursor-piscando"></span></div>
+      </div>
+    </div>
+
+    <p class="hero-texto">
+      Estudante de Engenharia de Software (4º período) na PUC Campinas, à procura de estágio na área de tecnologia. Estou aberta a diferentes frentes, com energia pra aprender rápido e entregar com objetividade.
+    </p>
+
+    <div class="hero-botoes">
+      <a class="botao-icone" href="mailto:analuisammafra@gmail.com" title="Enviar e-mail">
+      <img src="img/gmailLogo.png">
+      </a>
+      <a class="botao-icone" href="https://www.linkedin.com/in/analuisamasomafra" target="_blank" rel="noopener" title="Ver LinkedIn">
+      <img src="img/linkedinLogo.png">
+      </a>
+      <a class="botao-icone" href="https://github.com/ana-lmm" target="_blank" rel="noopener" title="Ver GitHub">
+      <img src="img/githubLogo.png">
+      </a>
+    </div>
+
+  </section>
+
+  <!-- SKILLS -->
+  <section class="secao" id="skills">
+    <span class="secao-titulo-arquivo fonte-codigo">// skills.json</span>
+    <h2 class="secao-titulo">O que eu uso pra construir</h2>
+
+    <div class="skills-caixa fonte-codigo">
+
+      <div class="skills-linha">
+        <span class="skills-chave">"linguagens"</span>:
+        <div class="skills-tags">
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">JavaScript</span>
+          <span class="skill-tag">TypeScript</span>
+          <span class="skill-tag">C</span>
+          <span class="skill-tag">Dart</span>
+        </div>
+      </div>
+
+      <div class="skills-linha">
+        <span class="skills-chave">"frameworks_e_ferramentas"</span>:
+        <div class="skills-tags">
+          <span class="skill-tag">Flutter</span>
+          <span class="skill-tag">HTML</span>
+          <span class="skill-tag">CSS</span>
+        </div>
+      </div>
+
+      <div class="skills-linha">
+        <span class="skills-chave">"banco_de_dados"</span>:
+        <div class="skills-tags">
+          <span class="skill-tag">MySQL</span>
+          <span class="skill-tag">Firebase Firestore</span>
+        </div>
+      </div>
+
+      <div class="skills-linha">
+        <span class="skills-chave">"design"</span>:
+        <div class="skills-tags">
+          <span class="skill-tag">Figma</span>
+        </div>
+      </div>
+
+      <div class="skills-linha">
+        <span class="skills-chave">"versionamento"</span>:
+        <div class="skills-tags">
+          <span class="skill-tag">Git</span>
+          <span class="skill-tag">GitHub</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== SOBRE MIM ===== -->
+  <section class="secao" id="sobre">
+    <span class="secao-titulo-arquivo fonte-codigo">// sobre.md</span>
+    <h2 class="secao-titulo">Como eu trabalho</h2>
+
+    <div class="sobre-container">
+
+      <div>
+        <p>
+          Gosto de <strong>entender o problema antes de escrever a primeira linha</strong>
+          e de acompanhar a solução até ela rodar de verdade, não só até o protótipo.
+          É essa visão de ponta a ponta que trago dos meus projetos acadêmicos.
+        </p>
+        <p>
+          Trabalho bem em time, entrego com <strong>agilidade e objetividade</strong>,
+          e assumo <strong>ownership</strong> das tarefas que assumo.
+        </p>
+      </div>
+
+      <div>
+        <div class="cartao-info">
+          <div class="rotulo fonte-codigo">FORMAÇÃO</div>
+          <div>Engenharia de Software · PUC Campinas</div>
+        </div>
+        <div class="cartao-info">
+          <div class="rotulo fonte-codigo">PERÍODO ATUAL</div>
+          <div>4º semestre (2025–2028)</div>
+        </div>
+        <div class="cartao-info">
+          <div class="rotulo fonte-codigo">OBJETIVO</div>
+          <div>Estágio em tecnologia, aberta a diferentes áreas</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== PROJETOS ===== -->
+  <section class="secao" id="projetos">
+    <span class="secao-titulo-arquivo fonte-codigo">// projetos/</span>
+    <h2 class="secao-titulo">Alguns de meus projetos</h2>
+
+    <div class="projetos-grade">
+
+      <div class="cartao-projeto projeto-azul">
+        <div class="projeto-caminho fonte-codigo">repo/sustentabilidade</div>
+        <h3>Sistema de Monitoramento de Sustentabilidade</h3>
+        <p>
+          Calcula o nível de sustentabilidade: alto, médio ou baixo; a partir de dados
+          informados pelo usuário e armazenados em banco relacional.
+        </p>
+        <div class="projeto-tags">
+          <span>Python</span>
+          <span>MySQL</span>
+        </div>
+      </div>
+
+      <div class="cartao-projeto projeto-roxo">
+        <div class="projeto-caminho fonte-codigo">repo/notadez</div>
+        <h3>NotaDez</h3>
+        <p>
+          Sistema web de gerenciamento de notas voltado a docentes universitários,
+          centralizando lançamento e consulta de avaliações.
+        </p>
+        <div class="projeto-tags">
+          <span>HTML</span>
+          <span>CSS</span>
+          <span>JavaScript</span>
+          <span>TypeScript</span>
+          <span>Oracle</span>
+        </div>
+      </div>
+
+      <div class="cartao-projeto projeto-rosa">
+        <div class="projeto-caminho fonte-codigo">repo/mesclainvest</div>
+        <h3>MesclaInvest</h3>
+        <p>
+          App mobile de simulação de investimentos em tokens de startups: acompanhamento
+          de projetos, interação com empreendedores e negociações simuladas.
+        </p>
+        <div class="projeto-tags">
+          <span>Dart</span>
+          <span>Flutter</span>
+          <span>Firebase</span>
+          <span>Node.js</span>
+          <span>TypeScript</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== EDUCAÇÃO ===== -->
+  <section class="secao" id="educacao">
+    <span class="secao-titulo-arquivo fonte-codigo">// educacao.yml</span>
+    <h2 class="secao-titulo">Formação e cursos</h2>
+
+    <div class="educacao-caixa fonte-codigo">
+      <div><span class="educacao-chave">graduacao</span>:</div>
+      <div class="educacao-item">- <span class="educacao-chave">curso</span>: Engenharia de Software</div>
+      <div class="educacao-item">&nbsp;&nbsp;<span class="educacao-chave">instituicao</span>: Pontifícia Universidade Católica de Campinas</div>
+      <div class="educacao-item">&nbsp;&nbsp;<span class="educacao-chave">periodo</span>: fev/2025 – dez/2028</div>
+      <div class="educacao-item">&nbsp;&nbsp;<span class="educacao-chave">status</span>: 4º semestre</div>
+      <br>
+      <div><span class="educacao-chave">cursos_complementares</span>:</div>
+      <div class="educacao-item">- IBM: Inteligência Artificial Generativa aplicada a Chatbots</div>
+      <div class="educacao-item">- EBAC: Fundamentos de UX/UI Design e Prototipagem com Figma e IA</div>
+      <div class="educacao-item">- DIO: Lógica de Programação com JavaScript</div>
+      <div class="educacao-item">- FGV: Engenharia de Prompts - Como Guiar a IA Generativa para Melhores Resultados</div>
+    </div>
+
+    <div class="idiomas">
+      <div>
+        <div class="idioma-nome">Português</div>
+        <div class="idioma-barra"><div style="width: 100%;"></div></div>
+      </div>
+      <div>
+        <div class="idioma-nome">Inglês (avançado)</div>
+        <div class="idioma-barra"><div style="width: 85%;"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section class="secao" id="contato">
+    <span class="secao-titulo-arquivo fonte-codigo">// contato.sh</span>
+    <h2 class="secao-titulo">Vamos conversar</h2>
+
+    <div class="contato-caixa fonte-codigo">
+      <div><span class="contato-prompt">ana@portfolio</span>:~$ contato.txt</div>
+      <div class="contato-info">
+        e-mail: <a href="mailto:analuisammafra@gmail.com">analuisammafra@gmail.com</a><br>
+        linkedin: <a href="https://www.linkedin.com/in/analuisamasomafra" target="_blank" rel="noopener">/in/analuisamasomafra</a><br>
+        localização: Campinas, SP
+      </div>
+      <div><span class="contato-prompt">ana@portfolio</span>:~$ <span class="cursor-piscando"></span></div>
+    </div>
+  </section>
+
+  <footer>
+    Ana Luísa Maso Mafra — Engenharia de Software - 2026
+  </footer>
+
+  <script>
+
+    // pega todos os links do menu de cima
+    var linksDoMenu = document.querySelectorAll(".menu-links a");
+
+    // pega todas as seções da página, na ordem que elas aparecem
+    var idsDasSecoes = ["hero", "skills", "projetos", "educacao", "contato"];
+
+    // essa função olha onde a pessoa está na página
+    // e marca o link certo no menu como "ativo"
+    function marcarLinkAtivo() {
+
+      var posicaoDaTela = window.scrollY + 200;
+
+      for (var i = 0; i < idsDasSecoes.length; i++) {
+
+        var secao = document.getElementById(idsDasSecoes[i]);
+
+        if (secao) {
+          var comecoDaSecao = secao.offsetTop;
+          var fimDaSecao = comecoDaSecao + secao.offsetHeight;
+
+          if (posicaoDaTela >= comecoDaSecao && posicaoDaTela < fimDaSecao) {
+
+            // tira o "ativo" de todos os links
+            for (var j = 0; j < linksDoMenu.length; j++) {
+              linksDoMenu[j].classList.remove("ativo");
+            }
+
+            // e coloca só no link certo
+            linksDoMenu[i].classList.add("ativo");
+          }
+        }
+      }
+    }
+
+    // toda vez que rolar a tela, chama a função de novo
+    window.addEventListener("scroll", marcarLinkAtivo);
+
+  </script>
+
+</body>
+</html>
